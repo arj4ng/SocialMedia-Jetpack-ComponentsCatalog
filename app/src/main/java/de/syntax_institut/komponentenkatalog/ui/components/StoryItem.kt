@@ -1,0 +1,1 @@
+package de.syntax_institut.komponentenkatalog.ui.components
