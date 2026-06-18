@@ -20,6 +20,7 @@ package de.syntax_institut.komponentenkatalog.ui.components
 // TODO: ╚════════════════════════════╝
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,6 +45,9 @@ import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 
 // TODO: ┏━ TASK #2.3 | #567
 // TODO: ┗━ PostItem
+
+// TODO: ┏━ TASK #3.4 | #572
+// TODO: ┗━ Posts erweitern
 
 // Hier zeigt Komponente kompletten Social Media Post
 @Composable
@@ -106,12 +110,6 @@ fun PostItem(
                 )
             }
 
-            Text(
-                text = captionText,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
             Image(
                 painter = painterResource(id = postImgResId),
                 contentDescription = "Post Bild",
@@ -122,13 +120,77 @@ fun PostItem(
                     .clip(RoundedCornerShape(22.dp))
             )
 
-            PostInfoRow(
-                likeCount = likeCount,
-                commentCount = commentCount,
-                shareCount = shareCount
-            )
+            // Hier zeigt Komponente Post Aktionen
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    PostActionBubble(actionText = "♥️")
+                    PostActionBubble(actionText = "💬")
+                    PostActionBubble(actionText = "📤")
+                }
+
+                Text(
+                    text = "Gespeichert",
+                    modifier = Modifier
+                        .background(
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            shape = RoundedCornerShape(999.dp)
+                        )
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            // Hier zeigt Komponente Zusatzinfos zum Post
+            Column(
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    text = "$likeCount Likes",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+
+                Text(
+                    text = "$userName  $captionText",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+
+                Text(
+                    text = "Alle $commentCount Kommentare ansehen · $shareCount geteilt",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
     }
+}
+
+// Hier baut Komponente kleine Aktionsfläche
+@Composable
+private fun PostActionBubble(
+    actionText: String,
+    modifier: Modifier = Modifier
+) {
+    Text(
+        text = actionText,
+        modifier = modifier
+            .background(
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                shape = RoundedCornerShape(999.dp)
+            )
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.onSurface
+    )
 }
 
 @Preview(showBackground = true)

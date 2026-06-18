@@ -49,17 +49,17 @@ fun PostInfoRow(
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         PostInfoChip(
-            iconText = "♡",
+            iconText = "💗",
             valueText = likeCount
         )
 
         PostInfoChip(
-            iconText = "◌",
+            iconText = "💬",
             valueText = commentCount
         )
 
         PostInfoChip(
-            iconText = "↗",
+            iconText = "📤",
             valueText = shareCount
         )
     }
