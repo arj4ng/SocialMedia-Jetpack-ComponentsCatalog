@@ -16,7 +16,7 @@ package de.syntax_institut.komponentenkatalog.ui.components
 */
 
 // TODO: ╔══ [ Komponentenkatalog ] ══╗
-// TODO: ║ AppNameText.kt ║
+// TODO: ║       AppNameText.kt       ║
 // TODO: ╚════════════════════════════╝
 
 import androidx.compose.foundation.layout.fillMaxWidth

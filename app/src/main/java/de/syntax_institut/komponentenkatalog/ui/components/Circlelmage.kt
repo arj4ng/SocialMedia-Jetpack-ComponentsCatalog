@@ -16,7 +16,7 @@ package de.syntax_institut.komponentenkatalog.ui.components
 */
 
 // TODO: ╔══ [ Komponentenkatalog ] ══╗
-// TODO: ║ Circlelmage.kt ║
+// TODO: ║       Circlelmage.kt       ║
 // TODO: ╚════════════════════════════╝
 
 import androidx.compose.foundation.Image
