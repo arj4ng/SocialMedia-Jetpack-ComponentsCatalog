@@ -27,7 +27,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.komponentenkatalog.R
 import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
@@ -35,7 +34,13 @@ import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 // TODO: ┏━ TASK #3.1 | #570
 // TODO: ┗━ PostList
 
-// Hier zeigt Komponente mehrere Posts untereinander
+/**
+ * Zeigt mehrere Posts untereinander.
+ *
+ * @param posts Definiert angezeigte Liste von Posts.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 fun PostList(
     posts: List<PostListItemData>,
@@ -74,7 +79,12 @@ data class PostListItemData(
     val shareCount: String
 )
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für PostList in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun PostListPreview() {
     val postList = listOf(

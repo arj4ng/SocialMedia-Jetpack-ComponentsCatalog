@@ -38,7 +38,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.komponentenkatalog.R
 import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
@@ -49,7 +48,20 @@ import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 // TODO: ┏━ TASK #3.4 | #572
 // TODO: ┗━ Posts erweitern
 
-// Hier zeigt Komponente kompletten Social Media Post
+/**
+ * Zeigt kompletten Social Media Post.
+ *
+ * @param profileImgResId Definiert Profilbild aus Ressourcen.
+ * @param postImgResId Definiert Post Bild aus Ressourcen.
+ * @param userName Definiert angezeigten Nutzernamen.
+ * @param postTime Definiert Zeitstempel vom Post.
+ * @param captionText Definiert Beschreibungstext vom Post.
+ * @param likeCount Definiert Anzahl Likes.
+ * @param commentCount Definiert Anzahl Kommentare.
+ * @param shareCount Definiert Anzahl Shares.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 fun PostItem(
     profileImgResId: Int,
@@ -174,7 +186,13 @@ fun PostItem(
     }
 }
 
-// Hier baut Komponente kleine Aktionsfläche
+/**
+ * Zeigt kleine Aktionsfläche für Post Aktionen.
+ *
+ * @param actionText Definiert Zeichen oder Icon in Bubble.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 private fun PostActionBubble(
     actionText: String,
@@ -193,7 +211,12 @@ private fun PostActionBubble(
     )
 }
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für PostItem in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun PostItemPreview() {
     KomponentenkatalogTheme {

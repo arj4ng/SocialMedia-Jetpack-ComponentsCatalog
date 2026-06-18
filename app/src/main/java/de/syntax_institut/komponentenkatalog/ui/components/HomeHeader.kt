@@ -35,7 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
@@ -43,7 +42,15 @@ import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 // TODO: ┏━ TASK #2.4 | #568
 // TODO: ┗━ HomeHeader
 
-// Hier zeigt Komponente Kopfbereich für Startseite
+/**
+ * Zeigt Kopfbereich für Startseite.
+ *
+ * @param appName Definiert Namen von App im Header.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @param leftActionText Definiert linke Aktion im Header.
+ * @param rightActionText Definiert rechte Aktion im Header.
+ * @return `Unit`
+ */
 @Composable
 fun HomeHeader(
     appName: String,
@@ -84,7 +91,13 @@ fun HomeHeader(
     }
 }
 
-// Hier baut Komponente runde Aktionsfläche
+/**
+ * Zeigt runde Aktionsfläche im Header.
+ *
+ * @param actionText Definiert Zeichen oder Icon in Bubble.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 private fun HeaderActionBubble(
     actionText: String,
@@ -106,7 +119,12 @@ private fun HeaderActionBubble(
     }
 }
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für HomeHeader in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun HomeHeaderPreview() {
     KomponentenkatalogTheme {

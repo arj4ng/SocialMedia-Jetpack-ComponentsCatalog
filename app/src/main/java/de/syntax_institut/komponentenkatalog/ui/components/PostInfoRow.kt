@@ -29,14 +29,21 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 
 // TODO: ┏━ TASK #2.1 | #565
 // TODO: ┗━ PostInfoRow
 
-// Hier zeigt Komponente Post Infos nebeneinander
+/**
+ * Zeigt Post Infos nebeneinander.
+ *
+ * @param likeCount Definiert Anzahl Likes.
+ * @param commentCount Definiert Anzahl Kommentare.
+ * @param shareCount Definiert Anzahl Shares.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 fun PostInfoRow(
     likeCount: String,
@@ -65,7 +72,14 @@ fun PostInfoRow(
     }
 }
 
-// Hier baut Komponente einzelnes Info Feld
+/**
+ * Zeigt einzelnes Info Feld für Post.
+ *
+ * @param iconText Definiert Symbol vom Feld.
+ * @param valueText Definiert angezeigten Wert.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 private fun PostInfoChip(
     iconText: String,
@@ -96,7 +110,12 @@ private fun PostInfoChip(
     }
 }
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für PostInfoRow in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun PostInfoRowPreview() {
     KomponentenkatalogTheme {

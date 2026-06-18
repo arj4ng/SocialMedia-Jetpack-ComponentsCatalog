@@ -34,14 +34,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 
 // TODO: ┏━ TASK #2.2 | #566
 // TODO: ┗━ ProfileStats
 
-// Hier zeigt Komponente Profilstatistiken nebeneinander
+/**
+ * Zeigt Profilstatistiken nebeneinander.
+ *
+ * @param postCount Definiert Anzahl Posts.
+ * @param followerCount Definiert Anzahl Follower.
+ * @param followingCount Definiert Anzahl gefolgter Accounts.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 fun ProfileStats(
     postCount: String,
@@ -80,7 +87,14 @@ fun ProfileStats(
     }
 }
 
-// Hier baut Komponente einzelnen Statistikblock
+/**
+ * Zeigt einzelnen Statistikblock.
+ *
+ * @param valueText Definiert angezeigten Wert.
+ * @param labelText Definiert Bezeichnung unter dem Wert.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 private fun ProfileStatItem(
     valueText: String,
@@ -113,7 +127,12 @@ private fun ProfileStatItem(
     }
 }
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für ProfileStats in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun ProfileStatsPreview() {
     KomponentenkatalogTheme {

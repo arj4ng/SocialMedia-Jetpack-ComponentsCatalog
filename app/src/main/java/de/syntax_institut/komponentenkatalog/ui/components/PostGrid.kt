@@ -34,7 +34,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.komponentenkatalog.R
 import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
@@ -42,7 +41,13 @@ import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 // TODO: ┏━ TASK #3.3 | #573
 // TODO: ┗━ PostGrid
 
-// Hier zeigt Komponente Posts als Bildgitter
+/**
+ * Zeigt Posts als Bildgitter.
+ *
+ * @param posts Definiert angezeigte Liste von Grid Einträgen.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 fun PostGrid(
     posts: List<PostGridItemData>,
@@ -75,7 +80,12 @@ data class PostGridItemData(
     val description: String
 )
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für PostGrid in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun PostGridPreview() {
     val postGrid = listOf(

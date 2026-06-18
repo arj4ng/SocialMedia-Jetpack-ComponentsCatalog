@@ -34,7 +34,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.komponentenkatalog.R
 import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
@@ -42,7 +41,15 @@ import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 // TODO: ┏━ TASK #1.6 | #563
 // TODO: ┗━ Eigene Komponente
 
-// Hier zeigt Komponente Profilvorschlag mit Aktion
+/**
+ * Zeigt Profilvorschlag mit Folgen Aktion.
+ *
+ * @param imgResId Definiert Profilbild aus Ressourcen.
+ * @param userName Definiert angezeigten Nutzernamen.
+ * @param userTag Definiert angezeigten Profilnamen mit `@`.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 fun ProfileSuggestionCard(
     imgResId: Int,
@@ -104,7 +111,12 @@ fun ProfileSuggestionCard(
     }
 }
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für ProfileSuggestionCard in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun ProfileSuggestionCardPreview() {
     KomponentenkatalogTheme {

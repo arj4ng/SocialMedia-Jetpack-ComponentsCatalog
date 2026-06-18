@@ -26,7 +26,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.komponentenkatalog.R
 import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
@@ -34,7 +33,13 @@ import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 // TODO: ┏━ TASK #3.2 | #571
 // TODO: ┗━ StoryList
 
-// Hier zeigt Komponente mehrere Storys nebeneinander
+/**
+ * Zeigt mehrere Storys nebeneinander.
+ *
+ * @param stories Definiert angezeigte Liste von Storys.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 fun StoryList(
     stories: List<StoryListItemData>,
@@ -60,7 +65,12 @@ data class StoryListItemData(
     val userName: String
 )
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für StoryList in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun StoryListPreview() {
     val storyList = listOf(

@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
@@ -36,7 +35,13 @@ import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 // TODO: ┏━ TASK #1.1 | #558
 // TODO: ┗━ AppNameText
 
-// Hier zeigt Komponente App Namen als Titel
+/**
+ * Zeigt App Namen als großen Titel.
+ *
+ * @param modifier Steuert Layout und Styling von außen.
+ * @param title Definiert angezeigten App Namen.
+ * @return `Unit`
+ */
 @Composable
 fun AppNameText(
     modifier: Modifier = Modifier,
@@ -56,7 +61,12 @@ fun AppNameText(
     )
 }
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für AppNameText in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun AppNameTextPreview() {
     KomponentenkatalogTheme {

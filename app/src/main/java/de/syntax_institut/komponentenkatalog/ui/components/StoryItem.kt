@@ -38,7 +38,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.komponentenkatalog.R
@@ -47,7 +46,15 @@ import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 // TODO: ┏━ TASK #1.4 | #561
 // TODO: ┗━ StoryItem
 
-// Hier zeigt Komponente Storybild mit Namen
+/**
+ * Zeigt Storybild mit Namen.
+ *
+ * @param imgResId Definiert Profilbild aus Ressourcen.
+ * @param userName Definiert angezeigten Nutzernamen.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @param imageSize Definiert Größe vom Storybild.
+ * @return `Unit`
+ */
 @Composable
 fun StoryItem(
     imgResId: Int,
@@ -77,7 +84,15 @@ fun StoryItem(
 // TODO: ┏━ TASK #1.5 | #562
 // TODO: ┗━ Story Item Kreis
 
-// Hier zeigt Komponente Storybild mit buntem Ring
+/**
+ * Zeigt Storybild mit buntem Ring.
+ *
+ * @param imgResId Definiert Profilbild aus Ressourcen.
+ * @param userName Definiert angezeigten Nutzernamen.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @param imageSize Definiert Größe vom Storybild.
+ * @return `Unit`
+ */
 @Composable
 fun StoryItemRing(
     imgResId: Int,
@@ -138,7 +153,12 @@ fun StoryItemRing(
     }
 }
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für StoryItemRing in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun StoryItemRingPreview() {
     KomponentenkatalogTheme {

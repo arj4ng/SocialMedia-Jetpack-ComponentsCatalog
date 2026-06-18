@@ -16,7 +16,7 @@ package de.syntax_institut.komponentenkatalog.ui.components
 */
 
 // TODO: ╔══ [ Komponentenkatalog ] ══╗
-// TODO: ║    NotificationItem.kt    ║
+// TODO: ║    NotificationItem.kt     ║
 // TODO: ╚════════════════════════════╝
 
 import androidx.compose.foundation.background
@@ -33,7 +33,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.komponentenkatalog.R
 import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
@@ -41,7 +40,16 @@ import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 // TODO: ┏━ TASK #2.5 | #569
 // TODO: ┗━ Eigene Komponente
 
-// Hier zeigt Komponente neue Aktivität im Feed
+/**
+ * Zeigt einzelne Aktivität im Feed.
+ *
+ * @param imgResId Definiert Profilbild aus Ressourcen.
+ * @param userName Definiert angezeigten Nutzernamen.
+ * @param actionText Definiert Aktion im Feed.
+ * @param timeText Definiert Zeitpunkt der Aktivität.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 fun NotificationItem(
     imgResId: Int,
@@ -104,7 +112,12 @@ fun NotificationItem(
     }
 }
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für NotificationItem in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun NotificationItemPreview() {
     KomponentenkatalogTheme {

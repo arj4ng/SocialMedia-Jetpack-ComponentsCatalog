@@ -26,14 +26,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 
 // TODO: ┏━ TASK #1.3 | #560
 // TODO: ┗━ ProfileBio
 
-// Hier zeigt Komponente Titel und Profiltext
+/**
+ * Zeigt Titel und Profiltext untereinander.
+ *
+ * @param title Definiert Überschrift von Bio.
+ * @param text Definiert Text von Bio.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 fun ProfileBio(
     title: String,
@@ -59,7 +65,12 @@ fun ProfileBio(
     }
 }
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für ProfileBio in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun ProfileBioPreview() {
     KomponentenkatalogTheme {

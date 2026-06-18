@@ -30,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.komponentenkatalog.R
@@ -39,7 +38,14 @@ import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 // TODO: ┏━ TASK #1.2 | #559
 // TODO: ┗━ CircleImage
 
-// Hier zeigt Komponente rundes Profilbild
+/**
+ * Zeigt rundes Profilbild.
+ *
+ * @param imgResId Definiert Bild aus den App Ressourcen.
+ * @param size Definiert Größe vom Profilbild.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 fun CircleImage(
     imgResId: Int,
@@ -62,7 +68,12 @@ fun CircleImage(
     )
 }
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für CircleImage in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun ProfileImagePreview() {
     KomponentenkatalogTheme {

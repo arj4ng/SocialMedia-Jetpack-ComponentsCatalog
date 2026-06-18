@@ -16,7 +16,7 @@ package de.syntax_institut.komponentenkatalog.ui.components
 */
 
 // TODO: ╔══ [ Komponentenkatalog ] ══╗
-// TODO: ║   MessagePreviewCard.kt   ║
+// TODO: ║   MessagePreviewCard.kt    ║
 // TODO: ╚════════════════════════════╝
 
 import androidx.compose.foundation.background
@@ -35,7 +35,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.komponentenkatalog.R
 import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
@@ -43,7 +42,17 @@ import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
 // TODO: ┏━ TASK #3.5 | #574
 // TODO: ┗━ Eigene Komponente
 
-// Hier zeigt Komponente Nachrichten Vorschau
+/**
+ * Zeigt Vorschau für Direktnachricht.
+ *
+ * @param imgResId Definiert Profilbild aus Ressourcen.
+ * @param userName Definiert angezeigten Nutzernamen.
+ * @param messageText Definiert letzte Nachricht.
+ * @param timeText Definiert Uhrzeit oder Zeitstempel.
+ * @param unreadCount Definiert Anzahl ungelesener Nachrichten.
+ * @param modifier Steuert Layout und Styling von außen.
+ * @return `Unit`
+ */
 @Composable
 fun MessagePreviewCard(
     imgResId: Int,
@@ -120,7 +129,12 @@ fun MessagePreviewCard(
     }
 }
 
-@Preview(showBackground = true)
+/**
+ * Zeigt Vorschau für MessagePreviewCard in mehreren Modi.
+ *
+ * @return `Unit`
+ */
+@ComponentPreviews
 @Composable
 private fun MessagePreviewCardPreview() {
     KomponentenkatalogTheme {
