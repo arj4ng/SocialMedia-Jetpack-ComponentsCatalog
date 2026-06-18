@@ -1,0 +1,94 @@
+package de.syntax_institut.komponentenkatalog.ui.components
+
+// app/src/main/java/de/syntax_institut/komponentenkatalog/ui/components/StoryList.kt
+// StoryList
+//
+// Created by Arjang Khademi on 18.06.2026
+/*
+  ╔════════════════════════════════════════════════════════╗
+  ║  █████╗ ██████╗      ██╗ ██╗  ██╗ ███╗   ██╗  ██████╗  ║
+  ║ ██╔══██╗██╔══██╗     ██║ ██║  ██║ ████╗  ██║ ██╔════╝  ║
+  ║ ███████║██████╔╝     ██║ ███████║ ██╔██╗ ██║ ██║  ███╗ ║
+  ║ ██╔══██║██╔══██╗██   ██║ ╚════██║ ██║╚██╗██║ ██║   ██║ ║
+  ║ ██║  ██║██║  ██║╚█████╔╝      ██║ ██║ ╚████║ ╚██████╔╝ ║
+  ║ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚════╝       ╚═╝ ╚═╝  ╚═══╝  ╚═════╝  ║
+  ╚═════════════════════════════════════════ [ DEV TAG ] ══╝
+*/
+
+// TODO: ╔══ [ Komponentenkatalog ] ══╗
+// TODO: ║       StoryList.kt         ║
+// TODO: ╚════════════════════════════╝
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import de.syntax_institut.komponentenkatalog.R
+import de.syntax_institut.komponentenkatalog.ui.theme.KomponentenkatalogTheme
+
+// TODO: ┏━ TASK #3.2 | #571
+// TODO: ┗━ StoryList
+
+// Hier zeigt Komponente mehrere Storys nebeneinander
+@Composable
+fun StoryList(
+    stories: List<StoryListItemData>,
+    modifier: Modifier = Modifier
+) {
+    LazyRow(
+        modifier = modifier,
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        items(stories) { story ->
+            StoryItemRing(
+                imgResId = story.imgResId,
+                userName = story.userName
+            )
+        }
+    }
+}
+
+// Hier liegen Platzhalterdaten für Story Liste
+data class StoryListItemData(
+    val imgResId: Int,
+    val userName: String
+)
+
+@Preview(showBackground = true)
+@Composable
+private fun StoryListPreview() {
+    val storyList = listOf(
+        StoryListItemData(
+            imgResId = R.drawable.arjang_profile,
+            userName = "Arjang"
+        ),
+        StoryListItemData(
+            imgResId = R.drawable.arjang_profile,
+            userName = "Mila"
+        ),
+        StoryListItemData(
+            imgResId = R.drawable.arjang_profile,
+            userName = "Noah"
+        ),
+        StoryListItemData(
+            imgResId = R.drawable.arjang_profile,
+            userName = "Lina"
+        ),
+        StoryListItemData(
+            imgResId = R.drawable.arjang_profile,
+            userName = "Sami"
+        )
+    )
+
+    KomponentenkatalogTheme {
+        StoryList(
+            stories = storyList
+        )
+    }
+}
